@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.ledgerline.example/events/payout_reconciled.schema.json",
+  "title": "PayoutReconciled",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "payout_id",
+    "batch_id",
+    "status",
+    "drift_cents",
+    "currency"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "event_type": { "const": "payout_reconciled" },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "payout_id": { "type": "string", "minLength": 1 },
+    "batch_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["reconciled", "drift_detected", "held_for_review"]
+    },
+    "expected_cents": { "type": "integer" },
+    "ledger_cents": { "type": "integer" },
+    "processor_cents": { "type": "integer" },
+    "drift_cents": { "type": "integer" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+  }
+}

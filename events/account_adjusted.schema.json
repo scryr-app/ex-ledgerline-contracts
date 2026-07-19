@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.ledgerline.example/events/account_adjusted.schema.json",
+  "title": "AccountAdjusted",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "account_id",
+    "adjustment_id",
+    "amount_cents",
+    "currency",
+    "reason",
+    "idempotency_key"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "event_type": { "const": "account_adjusted" },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "account_id": { "type": "string", "minLength": 1 },
+    "adjustment_id": { "type": "string", "minLength": 1 },
+    "amount_cents": { "type": "integer" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "reason": { "type": "string", "minLength": 1 },
+    "idempotency_key": { "type": "string", "minLength": 1 },
+    "approved_by": { "type": "string" }
+  }
+}

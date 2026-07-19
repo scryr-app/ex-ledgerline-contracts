@@ -1,0 +1,46 @@
+version: 1
+kind: repository
+name: ex-ledgerline-contracts
+description: Shared JSON Schema and OpenAPI contracts for Ledgerline services.
+owners:
+  team: platform-contracts
+  slack: "#ledgerline-contracts"
+tags:
+  - json-schema
+  - openapi
+  - fintech
+  - contract-testing
+source:
+  url: https://github.com/scryr/ex-ledgerline-contracts
+  branch: main
+entrypoints:
+  - path: events/payment_posted.schema.json
+    description: Ledger payment posting event consumed by reconciliation.
+  - path: events/payout_reconciled.schema.json
+    description: Reconciliation result event used for payout release gates.
+  - path: events/account_adjusted.schema.json
+    description: Ledger balance adjustment event.
+  - path: openapi/ledger-api.yaml
+    description: Ledger API HTTP contract.
+  - path: openapi/webhook-gateway.yaml
+    description: Webhook gateway HTTP contract.
+cross_repo_links:
+  - name: ex-ledgerline-ledger-api
+    role: implements-ledger-api-and-events
+    source_url: https://github.com/scryr/ex-ledgerline-ledger-api
+    manifest: https://github.com/scryr/ex-ledgerline-ledger-api/blob/main/index.scry
+    local_path: ../ex-ledgerline-ledger-api
+  - name: ex-ledgerline-reconciler
+    role: consumes-ledger-events-produces-reconciliation
+    source_url: https://github.com/scryr/ex-ledgerline-reconciler
+    manifest: https://github.com/scryr/ex-ledgerline-reconciler/blob/main/index.scry
+    local_path: ../ex-ledgerline-reconciler
+  - name: ex-ledgerline-webhook-gateway
+    role: implements-webhook-api-produces-normalized-events
+    source_url: https://github.com/scryr/ex-ledgerline-webhook-gateway
+    manifest: https://github.com/scryr/ex-ledgerline-webhook-gateway/blob/main/index.scry
+    local_path: ../ex-ledgerline-webhook-gateway
+release_gates:
+  - jsonschema validate events/*.schema.json
+  - openapi lint openapi/*.yaml
+  - downstream compatibility check for linked repos

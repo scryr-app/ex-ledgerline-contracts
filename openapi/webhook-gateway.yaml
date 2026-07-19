@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info:
+  title: Ledgerline Webhook Gateway
+  version: 0.1.0
+paths:
+  /healthz:
+    get:
+      responses:
+        "200":
+          description: Service is healthy.
+  /webhooks/processors/{processor}:
+    post:
+      summary: Receive a payment processor webhook.
+      parameters:
+        - name: processor
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProcessorPaymentWebhook"
+      responses:
+        "202":
+          description: Webhook accepted and normalized.
+        "401":
+          description: Signature failed.
+components:
+  schemas:
+    ProcessorPaymentWebhook:
+      type: object
+      required: [processor_payment_id, account_id, amount_cents, currency]
+      properties:
+        processor_payment_id:
+          type: string
+        account_id:
+          type: string
+        amount_cents:
+          type: integer
+          minimum: 1
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"

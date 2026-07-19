@@ -1,0 +1,18 @@
+name: contract-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f events/payment_posted.schema.json
+      - run: test -f events/payout_reconciled.schema.json
+      - run: test -f events/account_adjusted.schema.json
+      - run: test -f openapi/ledger-api.yaml
+      - run: test -f openapi/webhook-gateway.yaml
+      - run: test -f index.scry

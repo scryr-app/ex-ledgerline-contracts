@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.ledgerline.example/events/payment_posted.schema.json",
+  "title": "PaymentPosted",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "account_id",
+    "payment_id",
+    "amount_cents",
+    "currency",
+    "idempotency_key"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "event_type": { "const": "payment_posted" },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "tenant_id": { "type": "string" },
+    "account_id": { "type": "string", "minLength": 1 },
+    "payment_id": { "type": "string", "minLength": 1 },
+    "processor": { "type": "string" },
+    "amount_cents": { "type": "integer", "minimum": 1 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "idempotency_key": { "type": "string", "minLength": 1 },
+    "ledger_balance_cents": { "type": "integer" }
+  }
+}

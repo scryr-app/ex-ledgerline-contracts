@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info:
+  title: Ledgerline Ledger API
+  version: 0.1.0
+paths:
+  /healthz:
+    get:
+      responses:
+        "200":
+          description: Service is healthy.
+  /v1/accounts:
+    post:
+      summary: Create a ledger account.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAccountRequest"
+      responses:
+        "201":
+          description: Account created.
+  /v1/payments:
+    post:
+      summary: Post a processor payment to the ledger.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostPaymentRequest"
+      responses:
+        "202":
+          description: Payment accepted.
+  /v1/adjustments:
+    post:
+      summary: Apply an account balance adjustment.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostAdjustmentRequest"
+      responses:
+        "202":
+          description: Adjustment accepted.
+  /v1/accounts/{account_id}/balance:
+    get:
+      summary: Fetch an account balance.
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Balance response.
+components:
+  schemas:
+    CreateAccountRequest:
+      type: object
+      required: [account_id, tenant_id, currency]
+      properties:
+        account_id:
+          type: string
+        tenant_id:
+          type: string
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+    PostPaymentRequest:
+      type: object
+      required: [account_id, payment_id, amount_cents, currency, idempotency_key]
+      properties:
+        account_id:
+          type: string
+        payment_id:
+          type: string
+        amount_cents:
+          type: integer
+          minimum: 1
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+        idempotency_key:
+          type: string
+    PostAdjustmentRequest:
+      type: object
+      required: [account_id, adjustment_id, amount_cents, currency, reason, idempotency_key]
+      properties:
+        account_id:
+          type: string
+        adjustment_id:
+          type: string
+        amount_cents:
+          type: integer
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+        reason:
+          type: string
+        idempotency_key:
+          type: string
