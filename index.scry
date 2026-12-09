@@ -1,6 +1,6 @@
 """Ledgerline Contracts architecture and GitHub Actions evidence."""
 
-from scryr import Classification, Collection, Diagram, Link, Manifest
+from scryr import Classification, Diagram, GitHubDeliveryCollector, Link, Manifest
 from scryr.delivery import ActionsBuildSource, GitHubDelivery, GitHubRepository
 
 contracts = Manifest(
@@ -41,7 +41,7 @@ contracts = Manifest(
         "- `openapi lint openapi/*.yaml`\n"
         "- `downstream compatibility check for linked repos`"
     ),
-    links=[
+    website=[
         Link(
             site_name="Source",
             http_url="https://github.com/scryr-app/ex-ledgerline-contracts",
@@ -63,7 +63,7 @@ contracts = Manifest(
         repository=GitHubRepository(owner="scryr-app", name="ex-ledgerline-contracts"),
         builds=ActionsBuildSource(workflow=".github/workflows/contract-check.yml"),
     ),
-    collections=[Collection(name="ledgerline-contracts-delivery")],
+    collectors=[GitHubDeliveryCollector(name="ledgerline-contracts-delivery")],
 )
 
 diagram = Diagram(name="Ledgerline Contracts", manifests=[contracts])
